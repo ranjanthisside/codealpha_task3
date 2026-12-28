@@ -3,8 +3,9 @@ import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { NAV_LINKS, PROFILE } from '../data/portfolioData';
 import { SpiderMark } from './SpiderMark';
+import { ThemeSwitcher } from './ThemeSwitcher';
 
-export function Navbar() {
+export function Navbar({ version, onVersionChange }) {
   const [activeSection, setActiveSection] = useState('');
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -87,47 +88,62 @@ export function Navbar() {
           <span className="font-mono text-sm text-[#3b82f6]">/&gt;</span>
         </a>
 
-        {/* Single-row right navigation matching developerFolio */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
-          {NAV_LINKS.map((link) => {
-            const isActive = activeSection === link.id;
-            return (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick(link.id);
-                }}
-                className={`relative px-3.5 py-2 text-[0.9rem] font-medium rounded-md transition-colors ${
-                  isActive
-                    ? 'text-white'
-                    : 'text-[#d4d0d2] hover:text-white hover:bg-[#190a0d]'
-                }`}
-              >
-                {link.label}
-                {isActive && (
-                  <motion.span
-                    layoutId="dfNavLine"
-                    transition={{ type: 'spring', stiffness: 400, damping: 34 }}
-                    className="absolute left-3.5 right-3.5 bottom-1 h-[2px] bg-[#e50914] rounded-full"
-                  />
-                )}
-              </a>
-            );
-          })}
-        </nav>
+        {/* Single-row right navigation + version switcher dropdown */}
+        <div className="hidden lg:flex items-center gap-3">
+          <nav aria-label="Primary navigation" className="flex items-center gap-1">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick(link.id);
+                  }}
+                  className={`relative px-3 py-2 text-[0.88rem] font-medium rounded-md transition-colors ${
+                    isActive
+                      ? 'text-white'
+                      : 'text-[#d4d0d2] hover:text-white hover:bg-[#190a0d]'
+                  }`}
+                >
+                  {link.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="dfNavLine"
+                      transition={{ type: 'spring', stiffness: 400, damping: 34 }}
+                      className="absolute left-3 right-3 bottom-1 h-[2px] bg-[#e50914] rounded-full"
+                    />
+                  )}
+                </a>
+              );
+            })}
+          </nav>
 
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/12 bg-[#190a0d] text-slate-100"
-        >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+          <ThemeSwitcher
+            version={version}
+            onChange={onVersionChange}
+            variant="spiderman"
+          />
+        </div>
+
+        {/* Mobile theme switcher + menu button */}
+        <div className="lg:hidden flex items-center gap-2">
+          <ThemeSwitcher
+            version={version}
+            onChange={onVersionChange}
+            variant="spiderman"
+          />
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/12 bg-[#190a0d] text-slate-100"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Scroll progress web line (red to deep dark blue) */}

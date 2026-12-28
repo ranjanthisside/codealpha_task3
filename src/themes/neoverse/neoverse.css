@@ -1,0 +1,119 @@
+/* Scoped styles for Editorial Yellow Edition (Bold Yellow Typographic Poster) */
+[data-version="yellow"] {
+  background-color: #ffd60a;
+  color: #0a0a0a;
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  min-height: 100vh;
+}
+
+[data-version="yellow"] .yel-display {
+  font-family: "Anton", Impact, "Arial Black", sans-serif;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+[data-version="yellow"] .yel-serif {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+[data-version="yellow"] .yel-stroke {
+  color: transparent;
+  -webkit-text-stroke: 2px #0a0a0a;
+}
+
+@media (min-width: 768px) {
+  [data-version="yellow"] .yel-stroke {
+    -webkit-text-stroke: 2.5px #0a0a0a;
+  }
+}
+
+/* Crisp brutalist editorial card */
+[data-version="yellow"] .yel-card {
+  background-color: #fffdf5;
+  color: #0a0a0a;
+  border: 2px solid #0a0a0a;
+  box-shadow: 6px 6px 0 #0a0a0a;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+[data-version="yellow"] .yel-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 #0a0a0a;
+}
+
+[data-version="yellow"] .yel-card-dark {
+  background-color: #141414;
+  color: #fffdf5;
+  border: 2px solid #ffd60a;
+  box-shadow: 6px 6px 0 #ffd60a;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+[data-version="yellow"] .yel-card-dark:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 #ffd60a;
+}
+
+[data-version="yellow"] .yel-btn {
+  background-color: #0a0a0a;
+  color: #ffd60a;
+  border: 2px solid #0a0a0a;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  box-shadow: 4px 4px 0 #fffdf5;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+[data-version="yellow"] .yel-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #fffdf5;
+}
+
+[data-version="yellow"] .yel-btn-outline {
+  background-color: #fffdf5;
+  color: #0a0a0a;
+  border: 2px solid #0a0a0a;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  box-shadow: 4px 4px 0 #0a0a0a;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+[data-version="yellow"] .yel-btn-outline:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #0a0a0a;
+}
+
+[data-version="yellow"] ::selection {
+  background-color: #0a0a0a;
+  color: #ffd60a;
+}
+
+/* Marquee ticker with pause support (WCAG 2.2.2) */
+@media (prefers-reduced-motion: no-preference) {
+  [data-version="yellow"] .yel-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: yelMarquee 26s linear infinite;
+  }
+
+  [data-version="yellow"] .yel-marquee-track[data-paused="true"] {
+    animation-play-state: paused;
+  }
+
+  @keyframes yelMarquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
