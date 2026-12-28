@@ -10,6 +10,7 @@ import { ExperienceSection } from './components/ExperienceSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { SwingingSpiderMan } from './components/SwingingSpiderMan';
 import { NeoversePortfolio } from './themes/neoverse/NeoversePortfolio';
 import { TerminalPortfolio } from './themes/terminal/TerminalPortfolio';
 
@@ -108,6 +109,7 @@ export default function App() {
             </motion.div>
           )}
         </AnimatePresence>
+        {version === 'spiderman' && <SwingingSpiderMan />}
       </SmoothScroll>
     </MotionConfig>
   );
